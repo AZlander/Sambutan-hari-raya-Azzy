@@ -140,22 +140,22 @@
     .header-inner {
       max-inline-size: var(--container-max);
       margin-inline: auto;
-      padding-block: 0.75rem;
+      padding-block: 0.55rem 0.65rem;
       padding-inline: 1rem;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.45rem;
     }
 
     .brand-wordmark {
       font-family: var(--font-serif);
-      font-size: clamp(1.3rem, 1.18rem + 0.6vw, 1.65rem);
+      font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.65rem);
       font-weight: 700;
       color: var(--a-accent);
       letter-spacing: -0.02em;
       white-space: nowrap;
-      min-block-size: 2.75rem;
+      min-block-size: 2.25rem;
       display: inline-flex;
       align-items: center;
       transition: color 160ms var(--ease-out);
@@ -165,69 +165,66 @@
       color: var(--a-accent-bright);
     }
 
-    .top-nav {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
+    .segmented-nav {
+      inline-size: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background-color: var(--a-surface);
+      border: 1px solid var(--a-line);
+      border-radius: 999px;
+      padding: 0.22rem;
+      gap: 0.18rem;
     }
 
-    .top-nav-btn {
+    .seg-btn {
       position: relative;
       min-block-size: 2.75rem;
-      padding-inline: 0.6rem;
+      padding-inline: 0.4rem;
       border-radius: 999px;
       font-size: var(--text-sm);
       font-weight: 600;
       color: var(--a-muted);
-      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 1.2;
       transition:
-        color 160ms var(--ease-out),
-        background-color 160ms var(--ease-out);
+        background-color 170ms var(--ease-out),
+        color 170ms var(--ease-out);
     }
 
-    .top-nav-btn:hover {
+    .seg-btn:hover {
       color: var(--a-ink);
-      background-color: rgba(224, 185, 107, 0.1);
     }
 
-    .top-nav-btn[aria-current="page"] {
-      color: var(--a-accent);
+    .seg-btn[aria-current="page"] {
+      background-color: var(--a-accent);
+      color: var(--a-btn-ink);
+      border: 1px solid transparent;
     }
 
-    .top-nav-btn[aria-current="page"]::after {
-      content: "";
-      position: absolute;
-      inset-inline: 0.6rem;
-      inset-block-end: 0.42rem;
-      border-block-end: 2px solid var(--a-accent);
-    }
-
-    .nav-label-full {
-      display: none;
-    }
-
-    @media (min-width: 30rem) {
+    @media (min-width: 40rem) {
       .header-inner {
+        padding-block: 0.75rem;
         padding-inline: 1.5rem;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 1rem;
       }
 
-      .top-nav {
-        gap: 0.4rem;
+      .brand-wordmark {
+        min-block-size: 2.75rem;
       }
 
-      .top-nav-btn {
-        padding-inline: 0.85rem;
+      .segmented-nav {
+        inline-size: auto;
+        min-inline-size: 22rem;
       }
 
-      .nav-label-short {
-        display: none;
-      }
-
-      .nav-label-full {
-        display: inline;
+      .seg-btn {
+        padding-inline: 0.9rem;
       }
     }
 
@@ -391,57 +388,6 @@
       max-inline-size: 52ch;
       margin-inline: auto;
       margin-block-end: 1.1rem;
-    }
-
-    /* Menu Cara Sambutan: Persistent Segmented Page Switcher */
-    .mode-switcher-section {
-      margin-block-start: 1.5rem;
-      margin-block-end: 0.25rem;
-    }
-
-    .segmented-nav {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      background-color: var(--a-surface);
-      border: 1px solid var(--a-line);
-      border-radius: 999px;
-      padding: 0.25rem;
-      gap: 0.2rem;
-    }
-
-    .seg-btn {
-      position: relative;
-      min-block-size: 2.85rem;
-      padding-inline: 0.45rem;
-      border-radius: 999px;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--a-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      line-height: 1.2;
-      transition:
-        background-color 170ms var(--ease-out),
-        color 170ms var(--ease-out);
-    }
-
-    .seg-btn:hover {
-      color: var(--a-ink);
-    }
-
-    .seg-btn[aria-current="page"] {
-      background-color: var(--a-accent);
-      color: var(--a-btn-ink);
-      border: 1px solid transparent;
-    }
-
-    .switcher-caption {
-      margin-block-start: 0.65rem;
-      text-align: center;
-      font-size: var(--text-sm);
-      color: var(--a-muted);
     }
 
     /* Chronological Timeline (Reka Bentuk A) */
@@ -779,13 +725,99 @@
       color: var(--a-accent);
     }
 
+    .pelita-status-panel {
+      margin-block: 0.9rem 1.05rem;
+      padding-block: 0.85rem;
+      padding-inline: 0.9rem;
+      border-block-start: 1px solid var(--a-line);
+      border-block-end: 1px solid var(--a-line);
+      background-color: rgba(18, 68, 52, 0.42);
+    }
+
+    .pelita-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--a-accent);
+      margin-block-end: 0.3rem;
+    }
+
     .pelita-status-msg {
       font-size: var(--text-body);
       color: var(--a-ink);
-      max-inline-size: 48ch;
+      max-inline-size: 50ch;
       margin-inline: auto;
-      margin-block-end: 1.1rem;
-      min-block-size: 3.2rem;
+      min-block-size: 3.1rem;
+    }
+
+    .pelita-master-wrap {
+      margin-block-start: 1.1rem;
+    }
+
+    /* Native Modal Confirmation Dialog (Modern Web Guidance compliant) */
+    .confirm-dialog {
+      margin: auto;
+      inline-size: min(92vw, 27rem);
+      padding: 0;
+      border: 1px solid var(--a-accent);
+      border-radius: 1.35rem;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(224, 185, 107, 0.16), transparent 62%),
+        var(--a-surface);
+      color: var(--a-ink);
+      box-shadow: 0 24px 48px rgba(3, 14, 10, 0.6);
+    }
+
+    .confirm-dialog[open] {
+      display: grid;
+    }
+
+    .confirm-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    .confirm-dialog::backdrop {
+      background-color: rgba(4, 17, 13, 0.78);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-inner {
+      padding: 1.5rem 1.35rem 1.45rem;
+      text-align: center;
+    }
+
+    .dialog-title {
+      font-family: var(--font-serif);
+      font-size: var(--text-h2);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--a-accent);
+      margin-block-end: 0.6rem;
+    }
+
+    .dialog-desc {
+      font-size: var(--text-body);
+      color: var(--a-muted);
+      margin-block-end: 1.35rem;
+    }
+
+    .dialog-actions {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .dialog-actions form {
+      display: grid;
+    }
+
+    .dialog-btn {
+      inline-size: 100%;
+      max-inline-size: none;
     }
 
     .btn-secondary-gold {
@@ -909,18 +941,10 @@
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <a href="#pagi-syawal" class="brand-wordmark" data-nav-target="pagi-syawal">Syawal Keluarga</a>
-      <nav class="top-nav" aria-label="Utama">
-        <button type="button" class="top-nav-btn" data-nav-target="pagi-syawal" aria-current="page">
-          <span class="nav-label-short">Pagi</span>
-          <span class="nav-label-full">Pagi Syawal</span>
-        </button>
-        <button type="button" class="top-nav-btn" data-nav-target="jamuan">
-          <span>Jamuan</span>
-        </button>
-        <button type="button" class="top-nav-btn" data-nav-target="malam-pelita">
-          <span class="nav-label-short">Pelita</span>
-          <span class="nav-label-full">Malam Pelita</span>
-        </button>
+      <nav class="segmented-nav" aria-label="Menu cara sambutan">
+        <button type="button" class="seg-btn" data-nav-target="pagi-syawal" aria-current="page">Pagi Syawal</button>
+        <button type="button" class="seg-btn" data-nav-target="jamuan">Jamuan</button>
+        <button type="button" class="seg-btn" data-nav-target="malam-pelita">Malam Pelita</button>
       </nav>
     </div>
   </header>
@@ -971,29 +995,17 @@
         </div>
 
         <div>
-          <a
-            href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-primary">
+          <button
+            type="button"
+            class="btn-primary"
+            id="open-youtube-dialog">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z"/>
             </svg>
             <span>Putar Lagu Raya di YouTube</span>
-          </a>
-          <p class="hero-note">Pautan YouTube senarai lagu raya pilihan keluarga</p>
+          </button>
+          <p class="hero-note">Pengesahan ringkas dipaparkan sebelum membuka tab YouTube</p>
         </div>
-      </section>
-
-      <!-- Menu Cara Sambutan -->
-      <section class="mode-switcher-section">
-        <h2 class="section-heading">Menu cara sambutan</h2>
-        <nav class="segmented-nav" aria-label="Menu cara sambutan Pagi Syawal">
-          <button type="button" class="seg-btn" data-nav-target="pagi-syawal" aria-current="page">Pagi Syawal</button>
-          <button type="button" class="seg-btn" data-nav-target="jamuan">Jamuan</button>
-          <button type="button" class="seg-btn" data-nav-target="malam-pelita">Malam Pelita</button>
-        </nav>
-        <p class="switcher-caption">Pilih sesi sambutan untuk membuka halaman Jamuan keluarga atau suasana Malam Pelita.</p>
       </section>
 
       <!-- Cara Menyambut Hari Raya -->
@@ -1069,16 +1081,6 @@
       <section class="page-banner">
         <h1 class="hero-title" id="heading-jamuan" tabindex="-1">Jamuan Raya Sekeluarga</h1>
         <p class="hero-copy">Kemeriahan meja makan menyatukan ibu bapa bersama tiga anak lelaki dan seorang anak perempuan menikmati hidangan pagi Syawal.</p>
-      </section>
-
-      <!-- Menu Cara Sambutan -->
-      <section class="mode-switcher-section">
-        <h2 class="section-heading">Menu cara sambutan</h2>
-        <nav class="segmented-nav" aria-label="Menu cara sambutan Jamuan">
-          <button type="button" class="seg-btn" data-nav-target="pagi-syawal">Pagi Syawal</button>
-          <button type="button" class="seg-btn" data-nav-target="jamuan" aria-current="page">Jamuan</button>
-          <button type="button" class="seg-btn" data-nav-target="malam-pelita">Malam Pelita</button>
-        </nav>
       </section>
 
       <!-- Bahagian Ilustrasi Keluarga Makan Makanan Raya di Meja -->
@@ -1187,16 +1189,6 @@
         <p class="hero-copy">Deretan pelita buluh dan pelita minyak tanah menghiasi halaman rumah kampung di bawah langit bulan sabit Syawal.</p>
       </section>
 
-      <!-- Menu Cara Sambutan -->
-      <section class="mode-switcher-section">
-        <h2 class="section-heading">Menu cara sambutan</h2>
-        <nav class="segmented-nav" aria-label="Menu cara sambutan Malam Pelita">
-          <button type="button" class="seg-btn" data-nav-target="pagi-syawal">Pagi Syawal</button>
-          <button type="button" class="seg-btn" data-nav-target="jamuan">Jamuan</button>
-          <button type="button" class="seg-btn" data-nav-target="malam-pelita" aria-current="page">Malam Pelita</button>
-        </nav>
-      </section>
-
       <!-- Pemandangan Pelita dengan Background yang Lawa + Kawalan Pelita Keluarga -->
       <section class="content-section">
         <h2 class="section-heading">Laman pelita di bawah bulan Syawal</h2>
@@ -1220,6 +1212,18 @@
 
           <div class="pelita-stage-body">
             <h3 class="item-title">Sentuh pelita ahli keluarga untuk menyalakan atau meredupkan sumbu</h3>
+
+            <div class="pelita-status-panel" aria-live="polite" aria-atomic="true">
+              <p class="pelita-count" id="pelita-count">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C9.5 6.2 7 9.4 7 13.2a5 5 0 0 0 10 0C17 9.4 14.5 6.2 12 2Zm0 15.8a2.2 2.2 0 0 1-2.2-2.2c0-1.6 1.1-3.1 2.2-4.8 1.1 1.7 2.2 3.2 2.2 4.8A2.2 2.2 0 0 1 12 17.8Z"/>
+                </svg>
+                <span id="pelita-count-text">6 daripada 6 pelita menyala</span>
+              </p>
+              <p class="pelita-status-msg" id="pelita-status-msg">
+                Keenam-enam pelita keluarga sedang menyala terang menerangi laman rumah warisan.
+              </p>
+            </div>
 
             <div class="pelita-lamp-grid" id="pelita-lamp-grid">
               <button type="button" class="lamp-toggle" aria-pressed="true" data-member="Ayah" data-wish="Pelita Ayah menyinari pintu pagar utama tanda kesyukuran menyambut kepulangan seisi keluarga.">
@@ -1325,13 +1329,11 @@
               </button>
             </div>
 
-            <p class="pelita-status-msg" id="pelita-status-msg" aria-live="polite">
-              Keenam-enam pelita keluarga sedang menyala terang menerangi laman rumah warisan.
-            </p>
-
-            <button type="button" class="btn-secondary-gold" id="toggle-all-pelita">
-              Redupkan Semua Pelita
-            </button>
+            <div class="pelita-master-wrap">
+              <button type="button" class="btn-secondary-gold" id="toggle-all-pelita">
+                Redupkan Semua Pelita
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -1369,6 +1371,37 @@
     <p class="footer-brand">Syawal Keluarga</p>
     <p>Selamat Hari Raya Aidilfitri • Maaf Zahir dan Batin</p>
   </footer>
+
+  <!-- Native Modal Confirmation Dialog for External YouTube Link -->
+  <dialog
+    id="youtube-confirm-dialog"
+    class="confirm-dialog"
+    closedby="any"
+    aria-labelledby="yt-dialog-title"
+    aria-describedby="yt-dialog-desc">
+    <div class="dialog-inner">
+      <h1 class="dialog-title" id="yt-dialog-title">Buka Lagu Raya di YouTube?</h1>
+      <p class="dialog-desc" id="yt-dialog-desc">Pautan ini akan membuka senarai lagu raya keluarga di tab atau aplikasi YouTube baharu. Halaman sambutan ini akan kekal terbuka supaya anda mudah kembali semula.</p>
+      <div class="dialog-actions">
+        <a
+          href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary dialog-btn"
+          id="confirm-youtube-link">
+          <span>Buka di YouTube</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </a>
+        <form method="dialog">
+          <button type="submit" value="cancel" class="btn-secondary-gold dialog-btn" autofocus>Kekal di Halaman Ini</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
 
   <script>
     (() => {
@@ -1413,13 +1446,11 @@
           }
         });
 
-        document.querySelectorAll('[data-nav-target]').forEach((control) => {
-          if (control.classList.contains('top-nav-btn') || control.classList.contains('seg-btn')) {
-            if (control.dataset.navTarget === targetKey) {
-              control.setAttribute('aria-current', 'page');
-            } else {
-              control.removeAttribute('aria-current');
-            }
+        document.querySelectorAll('.seg-btn[data-nav-target]').forEach((control) => {
+          if (control.dataset.navTarget === targetKey) {
+            control.setAttribute('aria-current', 'page');
+          } else {
+            control.removeAttribute('aria-current');
           }
         });
 
@@ -1560,10 +1591,53 @@
       });
 
       /* ====================================================================
+         YOUTUBE CONFIRMATION MODAL DIALOG (Native <dialog> + closedby fallback)
+         ==================================================================== */
+      const ytDialog = document.getElementById('youtube-confirm-dialog');
+      const openYtBtn = document.getElementById('open-youtube-dialog');
+      const confirmYtLink = document.getElementById('confirm-youtube-link');
+
+      if (ytDialog && openYtBtn) {
+        openYtBtn.addEventListener('click', () => {
+          ytDialog.showModal();
+        });
+
+        confirmYtLink?.addEventListener('click', () => {
+          ytDialog.close('confirm');
+        });
+
+        ytDialog.addEventListener('close', () => {
+          ytDialog.returnValue = '';
+        });
+
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          const isOutside = (event, dialog) => {
+            const rect = dialog.getBoundingClientRect();
+            return (
+              event.clientX < rect.left ||
+              event.clientX > rect.right ||
+              event.clientY < rect.top ||
+              event.clientY > rect.bottom
+            );
+          };
+          let pressedOutside = false;
+          ytDialog.addEventListener('pointerdown', (event) => {
+            pressedOutside = isOutside(event, ytDialog);
+          });
+          ytDialog.addEventListener('pointerup', (event) => {
+            if (pressedOutside && isOutside(event, ytDialog)) {
+              ytDialog.close();
+            }
+          });
+        }
+      }
+
+      /* ====================================================================
          INTERACTIVE PELITA CONTROLS (Halaman Malam Pelita)
          ==================================================================== */
       const pelitaShowcase = document.getElementById('pelita-showcase');
       const lampButtons = Array.from(document.querySelectorAll('.lamp-toggle'));
+      const pelitaCountText = document.getElementById('pelita-count-text');
       const pelitaStatusMsg = document.getElementById('pelita-status-msg');
       const toggleAllBtn = document.getElementById('toggle-all-pelita');
 
@@ -1573,13 +1647,16 @@
 
         pelitaShowcase.dataset.glow = litCount === 0 ? 'dim' : 'bright';
         toggleAllBtn.textContent = litCount === total ? 'Redupkan Semua Pelita' : 'Nyalakan Semua Pelita';
+        if (pelitaCountText) {
+          pelitaCountText.textContent = `${litCount} daripada ${total} pelita menyala`;
+        }
 
         if (customNote) {
-          pelitaStatusMsg.textContent = `${customNote} (${litCount} daripada ${total} pelita menyala)`;
+          pelitaStatusMsg.textContent = customNote;
         } else if (litCount === total) {
           pelitaStatusMsg.textContent = 'Keenam-enam pelita keluarga sedang menyala terang menerangi laman rumah warisan.';
         } else if (litCount === 0) {
-          pelitaStatusMsg.textContent = 'Semua pelita diredupkan seketika. Sentuh mana-mana pelita untuk menyalakan semula cahaya malam raya.';
+          pelitaStatusMsg.textContent = 'Semua pelita diredupkan seketika. Sentuh mana-mana pelita di bawah untuk menyalakan semula cahaya malam raya.';
         } else {
           pelitaStatusMsg.textContent = `${litCount} daripada ${total} pelita keluarga sedang menyala di halaman rumah.`;
         }
