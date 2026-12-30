@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockup Halaman Sambutan Hari Raya Keluarga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Studio presentation tokens */
+      --studio-bg: #ecefea;
+      --studio-surface: #f7f8f5;
+      --studio-ink: #161d19;
+      --studio-muted: #425048;
+      --studio-border: #cfd6cc;
+      --bezel-outer: #1d2220;
+      --bezel-rim: #38403c;
+
+      /* Reka Bentuk A: Klasik Zamrud & Emas */
+      --a-bg: #0b3326;
+      --a-surface: #124434;
+      --a-ink: #faf5e8;
+      --a-muted: #c8dbd1;
+      --a-accent: #e0b96b;
+      --a-btn-bg: #d9b166;
+      --a-btn-ink: #09241a;
+      --a-line: rgba(224, 185, 107, 0.34);
+
+      /* Reka Bentuk B: Meriah Senja & Poster Kontemporari */
+      --b-bg: #fafbf7;
+      --b-hero: #fce394;
+      --b-pandan: #def0e4;
+      --b-sand: #fbebd4;
+      --b-ink: #13221b;
+      --b-muted: #384e43;
+      --b-accent: #b82d1b;
+      --b-accent-ink: #ffffff;
+      --b-line: #d7e0d8;
+
+      /* Strict 3-step body typography scale */
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --text-h2: 1.25rem;     /* 20px */
+      --text-body: 0.9375rem; /* 15px */
+      --text-sm: 0.8125rem;   /* 13px */
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--studio-bg);
+      color: var(--studio-ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      padding-block: 2.25rem 3.5rem;
+      padding-inline: 1.25rem;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: default;
+    }
+
+    /* Studio Page Header */
+    .studio-header {
+      max-inline-size: 54rem;
+      margin-inline: auto;
+      margin-block-end: 2rem;
+      text-align: center;
+    }
+
+    .studio-header h1 {
+      font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.125rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-block-end: 0.45rem;
+    }
+
+    .studio-header p {
+      color: var(--studio-muted);
+      font-size: var(--text-body);
+      max-inline-size: 56ch;
+      margin-inline: auto;
+    }
+
+    /* Two-column side-by-side layout on wide viewports, stacked on small screens */
+    .showcase-grid {
+      max-inline-size: 56rem;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.75rem;
+    }
+
+    .mockup-column {
+      display: grid;
+      gap: 1rem;
+      justify-items: center;
+    }
+
+    @media (min-width: 54rem) {
+      .showcase-grid {
+        grid-template-columns: repeat(2, minmax(0, 24.5rem));
+        justify-content: center;
+        column-gap: 2.75rem;
+        row-gap: 1rem;
+      }
+
+      .mockup-column {
+        grid-row: span 3;
+        grid-template-rows: auto 1fr auto;
+        grid-template-rows: subgrid;
+      }
+    }
+
+    .mockup-label {
+      font-size: var(--text-h2);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--studio-ink);
+      text-align: center;
+    }
+
+    /* Phone Hardware Bezel */
+    .phone-frame {
+      inline-size: 100%;
+      max-inline-size: 24.25rem;
+      background-color: var(--bezel-outer);
+      border: 2px solid var(--bezel-rim);
+      border-radius: 2.75rem;
+      padding: 0.65rem;
+      box-shadow:
+        0 22px 44px -14px rgba(15, 24, 19, 0.24),
+        0 4px 12px rgba(15, 24, 19, 0.1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      border-radius: 2.2rem;
+      overflow: clip;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Phone Status Bar + Dynamic Island */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 0.65rem 0.45rem;
+      padding-inline: 1.35rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    .camera-pill {
+      inline-size: 4.75rem;
+      block-size: 1.25rem;
+      border-radius: 999px;
+      background-color: #090d0b;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* ==========================================================================
+       REKA BENTUK A: KLASIK ZAMRUD & GERBANG EMAS
+       ========================================================================== */
+    .screen-a {
+      background-color: var(--a-bg);
+      color: var(--a-ink);
+      padding-block-end: 1.5rem;
+    }
+
+    .screen-a .status-bar {
+      color: var(--a-ink);
+    }
+
+    .a-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding-inline: 1.05rem;
+      padding-block: 0.35rem 0.75rem;
+    }
+
+    .a-brand {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--a-accent);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .a-quicknav {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: var(--text-sm);
+      color: var(--a-muted);
+      white-space: nowrap;
+    }
+
+    .a-quicknav span:first-child {
+      color: var(--a-accent);
+      font-weight: 600;
+    }
+
+    /* Arch Hero Stage */
+    .a-arch-wrap {
+      padding-inline: 1rem;
+    }
+
+    .a-arch {
+      border: 1px solid var(--a-accent);
+      border-radius: 11rem 11rem 1.4rem 1.4rem;
+      padding-block: 1.35rem 1.45rem;
+      padding-inline: 1.15rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 14%, rgba(224, 185, 107, 0.14), transparent 64%);
+    }
+
+    .a-lantern-art {
+      inline-size: 8.5rem;
+      block-size: 4.25rem;
+      margin-inline: auto;
+      margin-block-end: 0.55rem;
+    }
+
+    .a-arch h3 {
+      font-family: var(--font-serif);
+      font-size: 2.05rem;
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--a-ink);
+      margin-block-end: 0.55rem;
+    }
+
+    .a-greeting {
+      font-size: var(--text-body);
+      color: var(--a-muted);
+      line-height: 1.5;
+      max-inline-size: 28ch;
+      margin-inline: auto;
+      margin-block-end: 0.95rem;
+    }
+
+    .a-song-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding-block: 0.35rem;
+      padding-inline: 0.75rem;
+      border-top: 1px solid var(--a-line);
+      border-bottom: 1px solid var(--a-line);
+      color: var(--a-accent);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      margin-block-end: 1rem;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      block-size: 0.85rem;
+    }
+
+    .eq-bars span {
+      inline-size: 2.5px;
+      background-color: currentColor;
+      border-radius: 2px;
+      transform-origin: bottom;
+    }
+
+    .eq-bars span:nth-child(1) { block-size: 45%; }
+    .eq-bars span:nth-child(2) { block-size: 95%; }
+    .eq-bars span:nth-child(3) { block-size: 65%; }
+    .eq-bars span:nth-child(4) { block-size: 85%; }
+
+    .a-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      inline-size: 100%;
+      min-block-size: 2.9rem;
+      padding-inline: 0.85rem;
+      border-radius: 999px;
+      background-color: var(--a-btn-bg);
+      color: var(--a-btn-ink);
+      font-size: var(--text-body);
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .a-url-note {
+      margin-block-start: 0.5rem;
+      font-size: var(--text-sm);
+      color: var(--a-muted);
+    }
+
+    /* Sections inside Design A */
+    .a-section {
+      padding-inline: 1.15rem;
+      margin-block-start: 1.35rem;
+    }
+
+    .a-section h4 {
+      font-family: var(--font-serif);
+      font-size: var(--text-h2);
+      font-weight: 700;
+      color: var(--a-accent);
+      text-align: center;
+      margin-block-end: 0.7rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* Segmented Menu Cara Sambutan (Non-button connected control) */
+    .a-segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background-color: var(--a-surface);
+      border: 1px solid var(--a-line);
+      border-radius: 999px;
+      padding: 0.2rem;
+      text-align: center;
+      font-size: var(--text-sm);
+    }
+
+    .a-seg-item {
+      padding-block: 0.42rem;
+      padding-inline: 0.35rem;
+      border-radius: 999px;
+      color: var(--a-muted);
+      font-weight: 500;
+    }
+
+    .a-seg-item[aria-selected="true"] {
+      background-color: var(--a-accent);
+      color: var(--a-btn-ink);
+      font-weight: 700;
+    }
+
+    .a-menu-detail {
+      margin-block-start: 0.55rem;
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--a-muted);
+    }
+
+    /* Chronological Cara Menyambut Hari Raya */
+    .a-timeline {
+      list-style: none;
+      border-top: 1px solid var(--a-line);
+    }
+
+    .a-timeline li {
+      display: grid;
+      grid-template-columns: 3.6rem 1fr;
+      gap: 0.65rem;
+      padding-block: 0.65rem;
+      border-bottom: 1px solid var(--a-line);
+      align-items: baseline;
+    }
+
+    .a-time {
+      color: var(--a-accent);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .a-step-title {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--a-ink);
+    }
+
+    .a-step-desc {
+      font-size: var(--text-sm);
+      color: var(--a-muted);
+      margin-block-start: 0.12rem;
+    }
+
+    /* Kawasan Sambutan Surface Block */
+    .a-venue-surface {
+      background-color: var(--a-surface);
+      border-radius: 0.95rem;
+      padding: 0.9rem 1rem;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .a-venue-item {
+      padding-block-end: 0.65rem;
+      border-bottom: 1px solid rgba(200, 219, 209, 0.16);
+    }
+
+    .a-venue-item:last-child {
+      padding-block-end: 0;
+      border-bottom: 0;
+    }
+
+    .a-venue-name {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--a-ink);
+    }
+
+    .a-venue-note {
+      font-size: var(--text-sm);
+      color: var(--a-muted);
+      margin-block-start: 0.1rem;
+    }
+
+    /* ==========================================================================
+       REKA BENTUK B: MERIAH SENJA & POSTER MODEN
+       ========================================================================== */
+    .screen-b {
+      background-color: var(--b-bg);
+      color: var(--b-ink);
+      padding-block-end: 1.5rem;
+    }
+
+    .b-poster-hero {
+      background-color: var(--b-hero);
+      padding-block-end: 1.3rem;
+      position: relative;
+      overflow: clip;
+    }
+
+    .screen-b .status-bar {
+      color: var(--b-ink);
+    }
+
+    .b-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 1.15rem;
+      padding-block: 0.25rem 0.65rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .b-brand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--b-ink);
+    }
+
+    .b-quicknav {
+      display: flex;
+      gap: 0.7rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--b-muted);
+    }
+
+    .b-quicknav span:first-child {
+      color: var(--b-accent);
+      text-decoration: underline;
+      text-underline-offset: 0.22rem;
+      text-decoration-thickness: 2px;
+    }
+
+    .b-hero-body {
+      padding-inline: 1.15rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .b-hero-toprow {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 0.5rem;
+      margin-block-end: 0.45rem;
+    }
+
+    .b-poster-hero h3 {
+      font-family: var(--font-sans);
+      font-size: 1.88rem;
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      color: var(--b-ink);
+    }
+
+    .b-burst-art {
+      inline-size: 5.1rem;
+      block-size: 5.1rem;
+    }
+
+    .b-greeting {
+      font-size: var(--text-body);
+      color: var(--b-muted);
+      line-height: 1.48;
+      margin-block-end: 0.9rem;
+      max-inline-size: 32ch;
+    }
+
+    .b-player-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      background-color: rgba(255, 255, 255, 0.68);
+      padding: 0.5rem 0.7rem;
+      border-radius: 0.75rem;
+      margin-block-end: 0.7rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--b-ink);
+      white-space: nowrap;
+    }
+
+    .b-player-title {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .b-player-meta {
+      color: var(--b-muted);
+      font-weight: 500;
+    }
+
+    .b-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      inline-size: 100%;
+      min-block-size: 2.9rem;
+      padding-inline: 0.85rem;
+      border-radius: 0.85rem;
+      background-color: var(--b-accent);
+      color: var(--b-accent-ink);
+      font-size: var(--text-body);
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Sections inside Design B */
+    .b-section {
+      padding-inline: 1.15rem;
+      margin-block-start: 1.25rem;
+    }
+
+    .b-section h4 {
+      font-size: var(--text-h2);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--b-ink);
+      margin-block-end: 0.6rem;
+    }
+
+    /* Underline Tab Bar for Menu Cara Sambutan */
+    .b-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 2px solid var(--b-line);
+      font-size: var(--text-sm);
+      text-align: center;
+    }
+
+    .b-tab {
+      padding-block: 0.42rem 0.52rem;
+      color: var(--b-muted);
+      font-weight: 600;
+      margin-block-end: -2px;
+    }
+
+    .b-tab[aria-selected="true"] {
+      color: var(--b-accent);
+      font-weight: 700;
+      border-bottom: 2px solid var(--b-accent);
+    }
+
+    .b-tab-summary {
+      margin-block-start: 0.55rem;
+      font-size: var(--text-sm);
+      color: var(--b-muted);
+    }
+
+    /* Asymmetric Modular Bento for Cara Menyambut Hari Raya */
+    .b-bento {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .b-tile {
+      border-radius: 0.9rem;
+      padding: 0.8rem 0.85rem;
+    }
+
+    .b-tile-wide {
+      grid-column: 1 / -1;
+      background-color: var(--b-pandan);
+    }
+
+    .b-tile-sand {
+      background-color: var(--b-sand);
+    }
+
+    .b-tile-mint {
+      background-color: #edf4ef;
+    }
+
+    .b-tile-title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--b-ink);
+      margin-block-end: 0.2rem;
+    }
+
+    .b-tile-desc {
+      font-size: var(--text-sm);
+      color: var(--b-muted);
+      line-height: 1.42;
+    }
+
+    /* Visual Courtyard Zone Map for Kawasan Sambutan */
+    .b-map-box {
+      background-color: #eff4f0;
+      border-radius: 0.95rem;
+      padding: 0.75rem;
+    }
+
+    .b-map-svg {
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 310 / 108;
+      border-radius: 0.6rem;
+      margin-block-end: 0.65rem;
+    }
+
+    .b-zone-list {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      font-size: var(--text-sm);
+    }
+
+    .b-zone-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      color: var(--b-muted);
+    }
+
+    .b-zone-dot {
+      inline-size: 0.55rem;
+      block-size: 0.55rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+      transform: translateY(1px);
+    }
+
+    .b-zone-list strong {
+      color: var(--b-ink);
+      font-weight: 700;
+    }
+
+    .b-arrival-note {
+      margin-block-start: 0.65rem;
+      padding-block-start: 0.6rem;
+      border-top: 1px solid var(--b-line);
+      font-size: var(--text-sm);
+      color: var(--b-muted);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       3-LINE DESIGN EXPLANATION BELOW EACH FRAME
+       ========================================================================== */
+    .design-caption {
+      inline-size: 100%;
+      max-inline-size: 24.25rem;
+      background-color: var(--studio-surface);
+      border-top: 2px solid var(--studio-border);
+      border-radius: 0.9rem;
+      padding: 1rem 1.15rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: var(--text-body);
+    }
+
+    .caption-line {
+      color: var(--studio-muted);
+      line-height: 1.45;
+    }
+
+    .caption-line strong {
+      color: var(--studio-ink);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       CALIBRATED AMBIENT MOTION (Opt-in for reduced-motion safety)
+       ========================================================================== */
+    @keyframes ketupatSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes starPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
+    }
+
+    @keyframes songketSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .anim-sway-left {
+        transform-origin: 42px 6px;
+        animation: ketupatSway 4.2s ease-in-out infinite;
+      }
+
+      .anim-sway-right {
+        transform-origin: 96px 6px;
+        animation: ketupatSway 4.8s ease-in-out infinite reverse;
+      }
+
+      .anim-star {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: starPulse 3.2s ease-in-out infinite;
+      }
+
+      .anim-star-delay {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: starPulse 3.2s ease-in-out 1.4s infinite;
+      }
+
+      .eq-bars span:nth-child(1) { animation: eqBounce 1.1s ease-in-out infinite; }
+      .eq-bars span:nth-child(2) { animation: eqBounce 0.85s ease-in-out 0.2s infinite; }
+      .eq-bars span:nth-child(3) { animation: eqBounce 1.25s ease-in-out 0.35s infinite; }
+      .eq-bars span:nth-child(4) { animation: eqBounce 0.95s ease-in-out 0.15s infinite; }
+
+      .anim-spin-ring {
+        transform-origin: 44px 44px;
+        animation: songketSpin 24s linear infinite;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="studio-header">
+    <h1>Pilihan Reka Bentuk Sambutan Hari Raya Keluarga</h1>
+    <p>Dua mockup skrin utama dengan gaya berbeza untuk ucapan, animasi dan lagu keluarga anda.</p>
+  </header>
+
+  <main class="showcase-grid">
+
+    <!-- ====================================================================
+         COLUMN 1: REKA BENTUK A
+         ==================================================================== -->
+    <section class="mockup-column" aria-labelledby="label-reka-a">
+      <h2 class="mockup-label" id="label-reka-a">Reka Bentuk A</h2>
+
+      <div class="phone-frame">
+        <div class="phone-screen screen-a">
+          <!-- Status bar -->
+          <div class="status-bar" aria-hidden="true">
+            <span>9:41</span>
+            <span class="camera-pill"></span>
+            <span class="status-icons">5G • 100%</span>
+          </div>
+
+          <!-- Top brand & quick anchor links -->
+          <div class="a-topbar">
+            <span class="a-brand">Syawal Keluarga</span>
+            <nav class="a-quicknav" aria-label="Navigasi utama Reka Bentuk A">
+              <span>Ucapan</span>
+              <span>Tradisi</span>
+              <span>Kawasan</span>
+            </nav>
+          </div>
+
+          <!-- Arch Hero: Ucapan Selamat, Animasi & Lagu -->
+          <div class="a-arch-wrap">
+            <div class="a-arch">
+              <!-- Animated Hanging Ketupat & Crescent SVG -->
+              <svg class="a-lantern-art" viewBox="0 0 138 68" fill="none" aria-hidden="true">
+                <defs>
+                  <mask id="syawal-crescent-mask">
+                    <rect width="138" height="68" fill="white" />
+                    <circle cx="73.5" cy="30.5" r="8.6" fill="black" />
+                  </mask>
+                </defs>
+                <!-- Top suspension cord -->
+                <path d="M16 6 Q69 17 122 6" stroke="#E0B96B" stroke-width="1" stroke-opacity="0.55" />
+                <!-- Left swaying ketupat -->
+                <g class="anim-sway-left">
+                  <line x1="39" y1="10" x2="39" y2="22" stroke="#E0B96B" stroke-width="1.2" />
+                  <polygon points="39,22 49,33 39,44 29,33" fill="#175742" stroke="#E0B96B" stroke-width="1.4" />
+                  <line x1="34" y1="27.5" x2="44" y2="38.5" stroke="#E0B96B" stroke-width="0.9" />
+                  <line x1="44" y1="27.5" x2="34" y2="38.5" stroke="#E0B96B" stroke-width="0.9" />
+                  <path d="M37 44 L35 54 M41 44 L43 54" stroke="#E0B96B" stroke-width="1.1" />
+                </g>
+                <!-- Center crescent moon & star -->
+                <circle cx="69" cy="33" r="10.4" fill="#E0B96B" mask="url(#syawal-crescent-mask)" />
+                <path class="anim-star" d="M75.5 26.5 L76.7 29.3 L79.5 30.5 L76.7 31.7 L75.5 34.5 L74.3 31.7 L71.5 30.5 L74.3 29.3 Z" fill="#E0B96B" />
+                <!-- Right swaying ketupat -->
+                <g class="anim-sway-right">
+                  <line x1="99" y1="10" x2="99" y2="24" stroke="#E0B96B" stroke-width="1.2" />
+                  <polygon points="99,24 108,34 99,44 90,34" fill="#175742" stroke="#E0B96B" stroke-width="1.4" />
+                  <line x1="94.5" y1="29" x2="103.5" y2="39" stroke="#E0B96B" stroke-width="0.9" />
+                  <line x1="103.5" y1="29" x2="94.5" y2="39" stroke="#E0B96B" stroke-width="0.9" />
+                  <path d="M97 44 L95 53 M101 44 L103 53" stroke="#E0B96B" stroke-width="1.1" />
+                </g>
+                <!-- Twinkling outer stars -->
+                <path class="anim-star" d="M18 26 L19.6 29.8 L23.5 31.5 L19.6 33.2 L18 37 L16.4 33.2 L12.5 31.5 L16.4 29.8 Z" fill="#E0B96B" />
+                <path class="anim-star-delay" d="M120 24 L121.4 27.3 L124.8 28.8 L121.4 30.3 L120 33.6 L118.6 30.3 L115.2 28.8 L118.6 27.3 Z" fill="#E0B96B" />
+              </svg>
+
+              <h3>Selamat Hari Raya Aidilfitri</h3>
+              <p class="a-greeting">Maaf zahir dan batin buat seluruh ahli keluarga tersayang. Semoga Syawal ini mengeratkan kasih kita bersama.</p>
+
+              <div class="a-song-row">
+                <span class="eq-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+                <span>Irama Syawal • Lagu Raya</span>
+              </div>
+
+              <button
+                type="button"
+                class="a-cta"
+                data-youtube-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1"
+                title="YouTube link ke https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z"/>
+                </svg>
+                <span>Putar Lagu Raya di YouTube</span>
+              </button>
+              <p class="a-url-note">Pautan YouTube senarai lagu raya keluarga</p>
+            </div>
+          </div>
+
+          <!-- Content 1: Menu cara sambutan -->
+          <div class="a-section">
+            <h4>Menu cara sambutan</h4>
+            <div class="a-segmented" role="tablist" aria-label="Pilihan sesi sambutan">
+              <div class="a-seg-item" role="tab" aria-selected="true">Pagi Syawal</div>
+              <div class="a-seg-item" role="tab" aria-selected="false">Jamuan</div>
+              <div class="a-seg-item" role="tab" aria-selected="false">Malam Pelita</div>
+            </div>
+            <p class="a-menu-detail">Pilih waktu sambutan untuk panduan pakaian sedondon, doa dan hidangan keluarga.</p>
+          </div>
+
+          <!-- Content 2: Cara menyambut hari raya -->
+          <div class="a-section">
+            <h4>Cara menyambut hari raya</h4>
+            <ul class="a-timeline">
+              <li>
+                <span class="a-time">08.30</span>
+                <div>
+                  <div class="a-step-title">Takbir &amp; solat sunat Aidilfitri</div>
+                  <p class="a-step-desc">Berkumpul awal pagi dengan busana sedondon hijau zamrud.</p>
+                </div>
+              </li>
+              <li>
+                <span class="a-time">10.00</span>
+                <div>
+                  <div class="a-step-title">Sesi bersalaman &amp; mohon kemaafan</div>
+                  <p class="a-step-desc">Salam restu mengikut turutan usia bersama potret keluarga besar.</p>
+                </div>
+              </li>
+              <li>
+                <span class="a-time">12.00</span>
+                <div>
+                  <div class="a-step-title">Santapan ketupat, lemang &amp; rendang</div>
+                  <p class="a-step-desc">Menjamu juadah warisan sambil berkongsi kisah setahun berlalu.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Content 3: Kawasan sambutan hari raya -->
+          <div class="a-section">
+            <h4>Kawasan sambutan hari raya</h4>
+            <div class="a-venue-surface">
+              <div class="a-venue-item">
+                <div class="a-venue-name">Serambi Utama Teratak Ayahanda</div>
+                <p class="a-venue-note">Ruang bersalaman keluarga, bacaan doa dan sesi gambar rasmi.</p>
+              </div>
+              <div class="a-venue-item">
+                <div class="a-venue-name">Anjung Laman &amp; Dapur Warisan</div>
+                <p class="a-venue-note">Meja hidangan utama, sudut kuih tradisional dan minuman sejuk.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-line explanation below Reka Bentuk A -->
+      <div class="design-caption" aria-label="Penerangan Reka Bentuk A">
+        <p class="caption-line"><strong>Susun atur:</strong> Berpusat dan simetri dalam bingkai gerbang klasik, diikuti jadual masa berturutan serta senarai ruang yang kemas.</p>
+        <p class="caption-line"><strong>Warna &amp; suasana:</strong> Hijau zamrud gelap bersama aksen emas dan putih gading yang tenang, tertib serta penuh tradisi.</p>
+        <p class="caption-line"><strong>Sesuai untuk:</strong> Keluarga besar merentas generasi termasuk datuk, nenek dan saudara-mara yang menggemari gaya warisan elegan.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         COLUMN 2: REKA BENTUK B
+         ==================================================================== -->
+    <section class="mockup-column" aria-labelledby="label-reka-b">
+      <h2 class="mockup-label" id="label-reka-b">Reka Bentuk B</h2>
+
+      <div class="phone-frame">
+        <div class="phone-screen screen-b">
+          <!-- Asymmetric Sunlit Poster Hero -->
+          <div class="b-poster-hero">
+            <div class="status-bar" aria-hidden="true">
+              <span>9:41</span>
+              <span class="camera-pill"></span>
+              <span class="status-icons">5G • 100%</span>
+            </div>
+
+            <div class="b-topbar">
+              <span class="b-brand">RayaKita!</span>
+              <nav class="b-quicknav" aria-label="Navigasi utama Reka Bentuk B">
+                <span>Meriah</span>
+                <span>Aktiviti</span>
+                <span>Peta Zon</span>
+              </nav>
+            </div>
+
+            <div class="b-hero-body">
+              <div class="b-hero-toprow">
+                <h3>Riang Ria Syawal Sekeluarga!</h3>
+
+                <!-- Animated Spinning Songket & Ketupat Star Emblem -->
+                <svg class="b-burst-art" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                  <g class="anim-spin-ring">
+                    <polygon points="44,4 54,18 71,17 70,34 84,44 70,54 71,71 54,70 44,84 34,70 17,71 18,54 4,44 18,34 17,17 34,18" fill="#FAFBF7" stroke="#13221B" stroke-width="1.8" />
+                    <circle cx="44" cy="44" r="24" fill="#DEF0E4" stroke="#13221B" stroke-width="1.5" />
+                  </g>
+                  <!-- Center woven ketupat emblem -->
+                  <polygon points="44,27 59,44 44,61 29,44" fill="#B82D1B" />
+                  <line x1="36.5" y1="35.5" x2="51.5" y2="52.5" stroke="#FCE394" stroke-width="1.6" />
+                  <line x1="51.5" y1="35.5" x2="36.5" y2="52.5" stroke="#FCE394" stroke-width="1.6" />
+                </svg>
+              </div>
+
+              <p class="b-greeting">Selamat Hari Raya! Jom raikan kemenangan dengan gelak tawa, juadah enak dan lagu kegemaran keluarga kita.</p>
+
+              <div class="b-player-strip">
+                <div class="b-player-title">
+                  <span class="eq-bars" style="color: var(--b-accent);" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </span>
+                  <span>Senarai Lagu Raya Ceria</span>
+                </div>
+                <span class="b-player-meta">Radio YouTube</span>
+              </div>
+
+              <button
+                type="button"
+                class="b-cta"
+                data-youtube-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1"
+                title="YouTube link ke https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z"/>
+                </svg>
+                <span>Mainkan Lagu Raya di YouTube</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Content 1: Menu cara sambutan -->
+          <div class="b-section">
+            <h4>Menu cara sambutan</h4>
+            <div class="b-tabs" role="tablist" aria-label="Kategori cara sambutan">
+              <div class="b-tab" role="tab" aria-selected="true">Salam &amp; Foto</div>
+              <div class="b-tab" role="tab" aria-selected="false">Juadah Raya</div>
+              <div class="b-tab" role="tab" aria-selected="false">Sukaneka</div>
+            </div>
+            <p class="b-tab-summary">Sentuh tab menu untuk lihat tema warna pakaian, senarai hidangan dan aktiviti sepupu.</p>
+          </div>
+
+          <!-- Content 2: Cara menyambut hari raya -->
+          <div class="b-section">
+            <h4>Cara menyambut hari raya</h4>
+            <div class="b-bento">
+              <div class="b-tile b-tile-wide">
+                <div class="b-tile-title">Salam kemaafan &amp; potret kreatif</div>
+                <p class="b-tile-desc">Sesi bermaafan penuh ceria diikuti rakaman video ucapan pendek setiap keluarga.</p>
+              </div>
+              <div class="b-tile b-tile-sand">
+                <div class="b-tile-title">Tukar juadah</div>
+                <p class="b-tile-desc">Setiap keluarga bawa satu kuih atau lauk istimewa.</p>
+              </div>
+              <div class="b-tile b-tile-mint">
+                <div class="b-tile-title">Karaoke &amp; kuiz</div>
+                <p class="b-tile-desc">Nyanyi lagu raya bersama dan cabutan sampul bertuah.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content 3: Kawasan sambutan hari raya -->
+          <div class="b-section">
+            <h4>Kawasan sambutan hari raya</h4>
+            <div class="b-map-box">
+              <!-- Visual schematic courtyard zone diagram -->
+              <svg class="b-map-svg" viewBox="0 0 310 108" fill="none" aria-hidden="true">
+                <rect width="310" height="108" rx="10" fill="#FAFBF7" />
+                <!-- Zone 1: Ruang Tamu -->
+                <rect x="10" y="10" width="108" height="88" rx="8" fill="#FCE394" stroke="#13221B" stroke-width="1.4" />
+                <text x="64" y="49" text-anchor="middle" fill="#13221B" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Ruang Tamu</text>
+                <text x="64" y="65" text-anchor="middle" fill="#384E43" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Salam &amp; Doa</text>
+                <!-- Zone 2: Khemah Laman -->
+                <rect x="126" y="10" width="92" height="88" rx="8" fill="#DEF0E4" stroke="#13221B" stroke-width="1.4" />
+                <text x="172" y="49" text-anchor="middle" fill="#13221B" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Laman Khemah</text>
+                <text x="172" y="65" text-anchor="middle" fill="#384E43" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Bufet Juadah</text>
+                <!-- Zone 3: Pentas Foto -->
+                <rect x="226" y="10" width="74" height="88" rx="8" fill="#FBEBD4" stroke="#B82D1B" stroke-width="1.4" />
+                <text x="263" y="49" text-anchor="middle" fill="#B82D1B" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Sudut Foto</text>
+                <text x="263" y="65" text-anchor="middle" fill="#384E43" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">&amp; Muzik</text>
+              </svg>
+
+              <ul class="b-zone-list">
+                <li>
+                  <span class="b-zone-dot" style="background-color: #e6be45;"></span>
+                  <span><strong>Ruang Tamu Utama:</strong> Sesi salam dan rehat warga emas.</span>
+                </li>
+                <li>
+                  <span class="b-zone-dot" style="background-color: #55a474;"></span>
+                  <span><strong>Khemah Laman:</strong> Stesen sate, lemang dan meja makan.</span>
+                </li>
+                <li>
+                  <span class="b-zone-dot" style="background-color: #b82d1b;"></span>
+                  <span><strong>Sudut Foto &amp; Muzik:</strong> Pentas gambar dan pembesar suara lagu.</span>
+                </li>
+              </ul>
+              <p class="b-arrival-note">Parkir kenderaan di laman tepi rumah dan masuk melalui pagar utama ke khemah keluarga.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-line explanation below Reka Bentuk B -->
+      <div class="design-caption" aria-label="Penerangan Reka Bentuk B">
+        <p class="caption-line"><strong>Susun atur:</strong> Poster moden tidak simetri dengan blok aktiviti dua lajur serta pelan visual zon sambutan di halaman rumah.</p>
+        <p class="caption-line"><strong>Warna &amp; suasana:</strong> Cerah dan meriah dengan kuning kunyit, putih melur, hijau pandan serta merah bunga raya yang segar dan ceria.</p>
+        <p class="caption-line"><strong>Sesuai untuk:</strong> Keluarga muda, sepupu-sepapat dan majlis rumah terbuka santai yang mengutamakan kemeriahan muzik serta aktiviti.</p>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
